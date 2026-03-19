@@ -70,6 +70,8 @@ All config values can be overridden with environment variables:
 | `kog org get` | Get organization details |
 | `kog org users` | List users in an organization |
 | `kog org roles` | List roles in an organization |
+| `kog org invites` | List organization user invites |
+| `kog org invitation` | Get an organization invitation |
 
 ### Workspaces
 
@@ -78,14 +80,22 @@ All config values can be overridden with environment variables:
 | `kog workspace list` | List workspaces |
 | `kog workspace get` | Get workspace details |
 | `kog workspace users` | List workspace users |
+| `kog workspace mine` | List current user's workspaces |
+| `kog workspace invites` | List workspace user invites |
 
 ### Automations
 
 | Command | Description |
 |---|---|
+| `kog automation list` | List automations in a workspace |
 | `kog automation get` | Get automation details |
 | `kog automation invoke` | Trigger an automation |
 | `kog automation revisions` | List automation revisions |
+| `kog automation triggers` | List triggers for an automation |
+| `kog automation create-trigger` | Create a trigger for an automation |
+| `kog automation connections` | List code connections for an automation |
+| `kog automation delete-connection` | Delete a workspace connection |
+| `kog automation delete-schedule` | Delete the schedule for an automation |
 
 ### Runs
 
@@ -166,15 +176,15 @@ Coverage of [Kognitos platform](https://docs.kognitos.com/) capabilities in the 
 |---|---|---|---|
 | **Authentication** | :white_check_mark: Complete | `auth login`, `auth logout`, `auth status` | PAT-based auth |
 | **Organizations** | :white_check_mark: Complete | `org list`, `org get`, `org users`, `org roles` | Full read access |
-| **Workspaces** | :large_orange_diamond: Partial | `workspace list`, `workspace get`, `workspace users` | Read-only; no create/update/delete |
-| **Automations** | :large_orange_diamond: Partial | `automation get`, `invoke`, `revisions` | No create/update/delete; no list |
+| **Workspaces** | :large_orange_diamond: Partial | `workspace list`, `get`, `users`, `mine`, `invites` | Read-only; no create/update/delete |
+| **Automations** | :large_orange_diamond: Partial | `automation list`, `get`, `invoke`, `revisions`, `triggers`, `create-trigger`, `connections`, `delete-connection`, `delete-schedule` | No create/update/delete automations themselves |
 | **Runs** | :white_check_mark: Complete | `run list`, `get`, `pause`, `continue`, `archive` | Full lifecycle management |
 | **Exceptions** | :large_orange_diamond: Partial | `exception list`, `get`, `count` | Read-only; no resolve/dismiss |
 | **Events** | :white_check_mark: Complete | `event list`, `get`, `stream`, `create` | Includes real-time streaming |
 | **Files** | :white_check_mark: Complete | `file upload`, `download`, `metadata`, `delete` | Full CRUD |
 | **Books** | :large_orange_diamond: Partial | `book list`, `get`, `versions`, `procedures`, `concepts` | Read-only; no create/update/delete |
 | **Dashboard** | :large_orange_diamond: Partial | `dashboard insights`, `estimates` | Read-only analytics |
-| **Users** | :large_orange_diamond: Partial | via `org users`, `workspace users` | No standalone user management |
+| **Users** | :large_orange_diamond: Partial | via `org users`, `workspace users`, `org invites`, `org invitation`, `workspace invites` | No standalone user management |
 
 ### Platform Capabilities
 
@@ -183,7 +193,7 @@ Coverage of [Kognitos platform](https://docs.kognitos.com/) capabilities in the 
 | **Automation Creation** | :x: Not supported | Automations are created via the web UI / Builder Agent |
 | **Automation Deployment** (Draft/UAT/Prod) | :x: Not supported | Deployment lifecycle managed via web UI |
 | **Exception Resolution** | :x: Not supported | Auto-resolved by Resolution Agent or via web UI |
-| **Connections / Credentials** | :x: Not supported | Managed via web UI |
+| **Connections / Credentials** | :large_orange_diamond: Partial | `automation connections`, `delete-connection`; no create |
 | **Integrations** (130+ connectors) | :x: Not supported | Configured via web UI |
 | **RBAC / Permissions** | :x: Not supported | Managed via web UI |
 | **Approval Gates** | :x: Not supported | Managed via web UI |
