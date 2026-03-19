@@ -4,6 +4,8 @@ import (
 	"github.com/spf13/cobra"
 
 	"github.com/kognitos/kog-cli/pkg/cmd/org/get"
+	"github.com/kognitos/kog-cli/pkg/cmd/org/invitations"
+	"github.com/kognitos/kog-cli/pkg/cmd/org/invites"
 	"github.com/kognitos/kog-cli/pkg/cmd/org/list"
 	"github.com/kognitos/kog-cli/pkg/cmd/org/roles"
 	"github.com/kognitos/kog-cli/pkg/cmd/org/users"
@@ -20,6 +22,8 @@ func NewCmdOrg(f *cmdutil.Factory) *cobra.Command {
 	cmd.AddCommand(get.NewCmdGet(f, nil))
 	cmd.AddCommand(users.NewCmdUsers(f, nil))
 	cmd.AddCommand(roles.NewCmdRoles(f, nil))
+	cmd.AddCommand(invitations.NewCmdInvitations(f, nil))
+	cmd.AddCommand(invites.NewCmdInvites(f, nil))
 
 	return cmd
 }
